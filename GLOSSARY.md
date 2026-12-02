@@ -22,6 +22,10 @@ _Avoid_: Admin (on its own), the team, Staff
 A Student who buys and manages a Team Licence. A Team Admin has no say over Refund Requests.
 _Avoid_: Admin (on its own)
 
+**Verified Email**:
+An email address its owner has confirmed by following a link sent to it. Cadence emails notifications only to a Verified Email; until then they arrive in-app only. Verifying an email does not log anyone in.
+_Avoid_: Confirmed email, Validated email
+
 ### Enrollment
 
 **Enrollment**:
