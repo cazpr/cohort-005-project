@@ -36,8 +36,12 @@ An Enrollment where the Student has completed every lesson in the course. New le
 _Avoid_: Completed course, Done
 
 **Inactive Enrollment**:
-An unfinished Enrollment the Student hasn't played or opened any lesson of for a set number of days, counted from when the Enrollment started if they never began.
+An unfinished Enrollment the Student hasn't played or opened any lesson of for a set number of days, counted from when the Enrollment started if they never began, or from when new lessons made a Finished Enrollment unfinished.
 _Avoid_: Inactive Student, Dormant, Stalled
+
+**Nudge**:
+A message that asks a Student to come back to an Inactive Enrollment.
+_Avoid_: Reminder, Re-engagement email
 
 **Course Update**:
 A short note an Instructor writes about a change to their course and chooses to send to its enrolled Students.
