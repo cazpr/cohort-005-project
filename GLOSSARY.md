@@ -31,9 +31,34 @@ _Avoid_: Place on a course, Access
 **Lapsed**:
 A Student who has lost their Enrollment on a course but still has progress on it.
 
+**Finished Enrollment**:
+An Enrollment where the Student has completed every lesson in the course. New lessons make it unfinished again.
+_Avoid_: Completed course, Done
+
+**Inactive Enrollment**:
+An unfinished Enrollment the Student hasn't played or opened any lesson of for a set number of days, counted from when the Enrollment started if they never began.
+_Avoid_: Inactive Student, Dormant, Stalled
+
+**Course Update**:
+A short note an Instructor writes about a change to their course and chooses to send to its enrolled Students.
+_Avoid_: Announcement, Changelog
+
 **Watched**:
 Seconds of video a Student has actually played in a course: the furthest point reached in each lesson, added up. Not lessons opened.
 _Avoid_: Viewed, Progress
+
+### Questions
+
+**Question**:
+A top-level comment a Student leaves on a lesson. Comments by the course's Instructor or a Platform Admin are not Questions.
+_Avoid_: Comment (for the ask itself), Ticket
+
+**Answer**:
+A reply to a Question by the course's Instructor or a Platform Admin. A reply from another Student is not an Answer.
+_Avoid_: Response, Reply (on its own)
+
+**Unanswered Question**:
+A Question with no Answer yet.
 
 ### Purchases
 
