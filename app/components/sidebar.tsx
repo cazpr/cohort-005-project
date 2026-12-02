@@ -1,4 +1,12 @@
-import { NavLink, Form } from "react-router";
+import { NavLink, Form, useSearchParams } from "react-router";
+// PROTOTYPE imports (in-app notifications, wayfinder ticket #11)
+import {
+  InboxVariantA,
+  InboxVariantBNavItem,
+  InboxVariantBPanel,
+  InboxVariantC,
+  UnansweredQuestionsBadge,
+} from "~/components/notifications-prototype";
 import { useState, useEffect } from "react";
 import { cn } from "~/lib/utils";
 import { UserRole } from "~/db/schema";
@@ -120,6 +128,12 @@ export function Sidebar({
 }: SidebarProps) {
   const currentUserRole = currentUser?.role ?? null;
   const [isDark, setIsDark] = useState(false);
+  // PROTOTYPE: notification inbox variant
+  const [searchParams] = useSearchParams();
+  const inboxVariant = searchParams.get("variant") ?? "A";
+  const isStudent = currentUserRole === UserRole.Student;
+  const isInstructor = currentUserRole === UserRole.Instructor;
+  const [panelOpen, setPanelOpen] = useState(false);
 
   useEffect(() => {
     setIsDark(document.documentElement.classList.contains("dark"));
@@ -135,11 +149,13 @@ export function Sidebar({
   }
 
   return (
+    <>
     <aside className="flex h-screen w-56 shrink-0 flex-col border-r border-sidebar-border bg-sidebar text-sidebar-foreground">
       <div className="flex h-14 items-center border-b border-sidebar-border px-4">
         <NavLink to="/" className="text-lg font-bold tracking-tight">
           Cadence
         </NavLink>
+        {isStudent && inboxVariant === "A" && <InboxVariantA />}
       </div>
 
       <nav className="flex-1 space-y-1 p-3">
@@ -160,8 +176,17 @@ export function Sidebar({
             >
               {item.icon}
               {item.label}
+              {isInstructor && item.to === "/instructor/questions" && (
+                <UnansweredQuestionsBadge />
+              )}
             </NavLink>
           ))}
+        {isStudent && inboxVariant === "B" && (
+          <InboxVariantBNavItem
+            open={panelOpen}
+            onToggle={() => setPanelOpen((o) => !o)}
+          />
+        )}
         {isTeamAdmin && (
           <NavLink
             to="/team"
@@ -179,6 +204,8 @@ export function Sidebar({
           </NavLink>
         )}
       </nav>
+
+      {isStudent && inboxVariant === "C" && <InboxVariantC />}
 
       {recentCourses.length > 0 && (
         <div className="border-t border-sidebar-border p-3">
@@ -262,5 +289,9 @@ export function Sidebar({
         )}
       </div>
     </aside>
+    {isStudent && inboxVariant === "B" && panelOpen && (
+      <InboxVariantBPanel onClose={() => setPanelOpen(false)} />
+    )}
+    </>
   );
 }

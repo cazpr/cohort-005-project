@@ -10,7 +10,8 @@ import { Button } from "~/components/ui/button";
 import { Input } from "~/components/ui/input";
 import { Label } from "~/components/ui/label";
 import { Textarea } from "~/components/ui/textarea";
-import { UserRole, RefundStatus, users } from "~/db/schema";
+import { UserRole, RefundStatus, users, enrollments, courses } from "~/db/schema";
+import { NotificationPreferencesPrototype } from "~/components/notification-preferences-prototype"; // PROTOTYPE
 import { AlertTriangle } from "lucide-react";
 import { data, isRouteErrorResponse, Link } from "react-router";
 import { db } from "~/db";
@@ -51,7 +52,16 @@ export async function loader({ request }: Route.LoaderArgs) {
 
   const refundRequests = listRefundRequestsForBuyer(db, currentUserId);
 
+  // PROTOTYPE: enrolled courses for per-course notification preferences
+  const enrolledCourses = db
+    .select({ id: courses.id, title: courses.title })
+    .from(enrollments)
+    .innerJoin(courses, eq(enrollments.courseId, courses.id))
+    .where(eq(enrollments.userId, currentUserId))
+    .all();
+
   return {
+    enrolledCourses,
     user: {
       id: currentUser.id,
       name: currentUser.name,
@@ -98,7 +108,7 @@ export async function action({ request }: Route.ActionArgs) {
 }
 
 export default function Settings({ loaderData }: Route.ComponentProps) {
-  const { user, refundRequests } = loaderData;
+  const { user, refundRequests, enrolledCourses } = loaderData;
   const openCount = refundRequests.filter(
     (refundRequest) => refundRequest.status === RefundStatus.Open
   ).length;
@@ -187,6 +197,12 @@ export default function Settings({ loaderData }: Route.ComponentProps) {
           </fetcher.Form>
         </CardContent>
       </Card>
+
+      <NotificationPreferencesPrototype
+        role={user.role}
+        email={user.email}
+        courses={enrolledCourses}
+      />
 
       {refundRequests.length > 0 && (
         <Card className="mt-8 max-w-md">
